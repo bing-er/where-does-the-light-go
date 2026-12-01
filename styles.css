@@ -1,0 +1,96 @@
+:root {
+  color-scheme: dark;
+  --bg: #151426;
+  --panel: #1b192e;
+  --border: #423c5b;
+  --ink: #f2eff8;
+  --sub: #c7bed8;
+  --muted: #b0a7c3;
+  --accent: #a4f2cf;
+  --lilac: #d5c1ff;
+  color: var(--ink);
+  background: var(--bg);
+  font: 100% system-ui,sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, p, figure, dl, dd, ul { margin: 0; }
+a { color: inherit; text-underline-offset: .23em; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(100% - 4rem, 82rem); margin-inline: auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; margin: -1px; clip-path: inset(50%); white-space: nowrap; }
+
+.masthead { min-height: 3.8rem; display: flex; justify-content: space-between; align-items: center; gap: .9rem; border-bottom: 1px solid var(--border); }
+.wordmark { display: inline-flex; gap: .66rem; align-items: center; font-family: Georgia,serif; font-size: 1.16rem; text-decoration: none; }
+.spark { width: .75rem; height: .75rem; border-radius: 50%; background: #d6bdff; box-shadow: 0 0 0 .18rem #b8a0f34a, 0 0 .86rem #bd9cff90; }
+.about-link { font-size: .875rem; color: var(--sub); }
+.intro { padding: clamp(1.7rem, 4vw, 3rem) 0 1.5rem; }
+.eyebrow { font-size: .75rem; letter-spacing: .13em; font-weight: 750; color: var(--lilac); }
+h1, h2 { font: 400 1rem Georgia,'Times New Roman',serif; }
+h1 { font-size: clamp(3.05rem, 7.4vw, 6.2rem); line-height: .98; letter-spacing: -.064em; margin: .3rem 0 .62rem; }
+h1 em { color: var(--lilac); }
+.intro > p:last-child { color: var(--sub); font-size: clamp(1rem, 2vw, 1.15rem); line-height: 1.55; }
+
+.experiment { display: grid; grid-template-columns: minmax(0, 2.65fr) minmax(16.8rem, 1fr); gap: clamp(.9rem, 2.6vw, 1.8rem); align-items: start; }
+.panel, .controls { background: var(--panel); border: 1px solid var(--border); border-radius: .88rem; }
+.panel { min-width: 0; overflow: hidden; }
+.panel-top { display: flex; justify-content: space-between; align-items: center; gap: .7rem; min-height: 2.85rem; padding: .6rem .95rem; border-bottom: 1px solid #3e3755; font-size: .875rem; color: var(--sub); }
+#pulse-state { display: inline-flex; align-items: center; gap: .4rem; }
+.status-dot { width: .41rem; height: .41rem; background: var(--accent); border-radius: 50%; }
+.viewport { position: relative; width: 100%; aspect-ratio: 1.84; max-height: clamp(21rem, calc(100svh - 20rem), 34rem); background: #161326; overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+canvas[data-over-detector="true"] { cursor: grab; }
+canvas[data-dragging="true"] { cursor: grabbing; }
+figcaption { padding: .83rem .96rem 1rem; border-top: 1px solid #3e3755; }
+figcaption p { font-size: .875rem; color: var(--sub); line-height: 1.5; }
+.legend { display: flex; flex-wrap: wrap; gap: .38rem 1.15rem; list-style: none; padding: 0; margin-top: .65rem; font-size: .8125rem; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: .4rem; }
+.swatch { width: .65rem; height: .48rem; border-radius: 1rem; display: inline-block; }
+.detected { background: #9df8d0; }
+.returned { background: #b998fb; }
+.absorbed { background: #ffd090; }
+.escaped { background: #877e9e; }
+
+.controls { padding: clamp(.9rem, 2.1vw, 1.38rem); }
+.controls h2 { font-size: clamp(1.5rem, 3vw, 2.02rem); line-height: 1.12; letter-spacing: -.036em; margin-bottom: 1.04rem; }
+.instrument-label { color: var(--accent); font-size: .69rem; letter-spacing: .12em; font-weight: 750; }
+.readout { display: flex; align-items: baseline; gap: .33rem; margin: .18rem 0 .24rem; font-variant-numeric: tabular-nums; }
+.readout output { color: var(--accent); font: 2.8rem/.98 Georgia,serif; }
+.readout span { font-size: .9rem; color: var(--muted); white-space: pre; }
+.detector-help, .gap-readout { font-size: .875rem; line-height: 1.44; color: var(--muted); }
+.range-head { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; margin-top: 1.05rem; font-size: .875rem; }
+.range-head output { color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+input[type="range"] { display: block; width: 100%; height: 1.55rem; margin: .14rem 0 .08rem; accent-color: var(--accent); cursor: ew-resize; }
+.gap-readout { display: flex; justify-content: space-between; gap: .4rem; }
+.gap-readout strong { color: var(--sub); font-weight: 650; }
+.pulse-controls { display: grid; grid-template-columns: 1.6fr 1fr; gap: .55rem; margin-top: 1rem; }
+.pulse-controls button { min-height: 2.6rem; padding: .4rem .3rem; border: 1px solid #665e81; border-radius: .52rem; background: transparent; color: var(--ink); font-size: .875rem; }
+.pulse-controls button:not(:disabled):hover { border-color: var(--accent); }
+.pulse-controls #fire { background: #a9ebce; border-color: #a9ebce; color: #17332e; font-weight: 750; }
+.pulse-controls #fire:hover { background: #c0f8df; }
+.pulse-controls button:disabled { color: #9f97b5; border-color: #4d4765; }
+.outcomes { margin-top: 1rem; padding-top: .65rem; border-top: 1px solid var(--border); }
+.outcomes div { display: flex; justify-content: space-between; gap: .4rem; padding: .26rem 0; font-size: .875rem; color: var(--sub); }
+.outcomes dd { font-variant-numeric: tabular-nums; color: var(--ink); }
+
+.method { display: grid; grid-template-columns: 1fr 1.65fr; gap: 1.5rem; margin-top: 2.55rem; border-top: 1px solid var(--border); padding: 1.7rem 0 2.7rem; }
+.method h2 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; margin-top: .29rem; }
+.method div > p:not(.eyebrow) { max-width: 44rem; color: var(--sub); line-height: 1.6; }
+.method p + p { margin-top: .55rem; }
+
+@media (max-width: 56rem) {
+  .wrap { width: calc(100% - 2.25rem); }
+  .experiment { grid-template-columns: minmax(0, 1.8fr) minmax(14.7rem, 1fr); }
+  .viewport { aspect-ratio: 1.48; }
+}
+@media (max-width: 42rem) {
+  .wrap { width: calc(100% - 1.4rem); }
+  .masthead { min-height: 3.35rem; }
+  .wordmark { font-size: 1.03rem; }
+  .experiment, .method { grid-template-columns: 1fr; }
+  .viewport { aspect-ratio: 1.54; max-height: none; }
+  .legend { gap: .35rem .75rem; }
+  .method { gap: .8rem; margin-top: 1.8rem; }
+}

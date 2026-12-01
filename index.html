@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151426">
+  <meta name="description" content="Fire a pulse into a simulated piece of tissue, follow the photon paths, then move a detector to see how many come back.">
+  <title>Where Does the Light Go? · Photon Sketchbook</title>
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script type="module" src="app.mjs?v=1"></script>
+</head>
+<body>
+  <header class="masthead wrap">
+    <a href="./" class="wordmark"><span aria-hidden="true" class="spark"></span> Photon Sketchbook</a>
+    <a href="#method" class="about-link">How it works</a>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">A MONTE CARLO LIGHT EXPERIMENT</p>
+      <h1 id="title">Where does the <em>light go?</em></h1>
+      <p>Send a pulse into tissue and see which photons find their way back to the surface.</p>
+    </section>
+
+    <section class="experiment" aria-label="Interactive light transport experiment">
+      <figure class="panel">
+        <div class="panel-top"><p>Tissue cross-section</p><p id="pulse-state"><span class="status-dot" aria-hidden="true"></span><span id="pulse-state-text">Ready</span></p></div>
+        <div class="viewport" id="viewport">
+          <canvas id="paths" aria-label="Photon paths in a tissue cross-section, with a movable surface detector" aria-describedby="figure-hint">Use the pulse button and detector slider to explore the simulation.</canvas>
+        </div>
+        <figcaption>
+          <p id="figure-hint">Click the surface to fire from that spot. Drag the mint detector along the surface.</p>
+          <ul class="legend" aria-label="Path colours">
+            <li><span class="swatch detected"></span> Detected</li>
+            <li><span class="swatch returned"></span> Returned</li>
+            <li><span class="swatch absorbed"></span> Absorbed</li>
+            <li><span class="swatch escaped"></span> Other exits</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <aside class="controls" aria-labelledby="control-title">
+        <h2 id="control-title">Surface detector</h2>
+        <p class="instrument-label">PHOTONS CAUGHT</p>
+        <p class="readout"><output id="hits">0</output><span id="pulse-total"> / 160</span></p>
+        <p class="detector-help">Move the detector to pick up different returned paths from the same pulse.</p>
+
+        <div class="range-head"><label for="detector">Detector position</label><output for="detector" id="detector-position">9.6 mm</output></div>
+        <input type="range" id="detector" min="1" max="17" value="9.6" step="0.1">
+        <p class="gap-readout">From light source <strong id="gap">2.5 mm</strong></p>
+
+        <div class="pulse-controls"><button type="button" id="fire">Fire a pulse</button><button type="button" id="replay" disabled>Replay</button></div>
+        <dl class="outcomes" aria-label="Photon outcomes">
+          <div><dt>Returned to surface</dt><dd id="return-count">0</dd></div>
+          <div><dt>Absorbed in tissue</dt><dd id="absorb-count">0</dd></div>
+          <div><dt>Other exits</dt><dd id="escape-count">0</dd></div>
+        </dl>
+        <p class="visually-hidden" aria-live="polite" id="announcement"></p>
+        <noscript><p>Enable JavaScript to try the simulation.</p></noscript>
+      </aside>
+    </section>
+
+    <section class="method" id="method" aria-labelledby="method-title">
+      <div><p class="eyebrow">BEHIND THE PATHS</p><h2 id="method-title">Follow the light</h2></div>
+      <div>
+        <p>Each photon takes random steps. At a collision it can scatter in a new direction or be absorbed. When it returns to the top, the detector counts it if its exit point lies inside the mint window.</p>
+        <p>The sketch projects 3D paths onto a flat cross-section. It uses a uniform, illustrative medium and a detector strip 2 mm wide. The animation slows the paths down so you can follow them.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
